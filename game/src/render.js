@@ -491,7 +491,8 @@ function drawHud(ctx, race, opts) {
 
   panel(ctx, W - 268, 16, 250, 92);
   text(ctx, `TIME ${formatTime(race.raceTime)}`, W - 34, 48, 21, '#ffffff', 'right');
-  const lapNow = race.state === STATE_RACING ? p.lapTime : 0;
+  // After the flag, the running lap clock is reset; show the final lap instead of 0:00.000.
+  const lapNow = race.state === STATE_RACING ? p.lapTime : (p.lapTimes.length > 0 ? p.lapTimes[p.lapTimes.length - 1] : 0);
   text(ctx, `LAP  ${formatTime(lapNow)}`, W - 34, 74, 16, '#cbb8d9', 'right', 600);
   text(ctx, `BEST ${formatTime(p.bestLap)}`, W - 34, 96, 16, '#9ad1ff', 'right', 600);
 
